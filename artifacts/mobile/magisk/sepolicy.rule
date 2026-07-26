@@ -1,0 +1,29 @@
+# SELinux policy for VirtualCamera HAL
+# These rules grant the hal_camera_server domain to our process,
+# which is the same context used by real camera HAL services.
+
+# Allow the HAL service to run under hal_camera domain
+allow hal_camera_server vendor_file:file { read execute open };
+allow hal_camera_server vendor_bin_file:file { read execute open execute_no_trans };
+
+# Allow binding to hwservicemanager (required for HIDL registration)
+allow hal_camera_server hwservicemanager:binder { call transfer };
+allow hwservicemanager hal_camera_server:binder { call transfer };
+allow hal_camera_server hwservicemanager_prop:file read;
+allow hal_camera_server hwservicemanager:hwservice_manager { add find };
+
+# Allow the CameraService to connect to our provider
+allow cameraserver hal_camera_server:binder { call transfer };
+allow hal_camera_server cameraserver:binder { call transfer };
+
+# Allow our process to create a TCP socket for the control server (127.0.0.1:7722)
+allow hal_camera_server self:tcp_socket { create bind listen accept read write };
+allow hal_camera_server node:tcp_socket node_bind;
+allow hal_camera_server port:tcp_socket name_bind;
+
+# Allow read/write to /data/local/tmp for logging
+allow hal_camera_server { shell_data_file }:file { read write create open append };
+
+# Allow IPC with the companion app via the control socket
+allow untrusted_app hal_camera_server:tcp_socket { connectto };
+allow hal_camera_server untrusted_app:fd use;

@@ -1,0 +1,50 @@
+// AOSP Soong build file
+// Usage: place this directory under device/virtual/camera/hal/ in an AOSP tree
+// Then: m android.hardware.camera.provider@2.4-service-virtual
+
+cc_binary {
+    name: "android.hardware.camera.provider@2.4-service-virtual",
+    relative_install_path: "hw",
+    vendor: true,
+
+    srcs: [
+        "main.cpp",
+        "VirtualCameraProvider.cpp",
+        "VirtualCameraDevice.cpp",
+        "VirtualCameraDeviceSession.cpp",
+        "RtspDecoder.cpp",
+        "ControlServer.cpp",
+    ],
+
+    shared_libs: [
+        "android.hardware.camera.common@1.0",
+        "android.hardware.camera.device@3.2",
+        "android.hardware.camera.provider@2.4",
+        "libavcodec",
+        "libavformat",
+        "libavutil",
+        "libswscale",
+        "libbase",
+        "libcamera_metadata",
+        "libcutils",
+        "libfmq",
+        "libhidlbase",
+        "libhidltransport",
+        "libhwbinder",
+        "liblog",
+        "libutils",
+    ],
+
+    cflags: [
+        "-Wno-unused-parameter",
+        "-Wno-error",
+        "-DANDROID",
+    ],
+
+    cppflags: [
+        "-std=c++17",
+    ],
+
+    init_rc: ["android.hardware.camera.provider@2.4-service-virtual.rc"],
+    vintf_fragments: ["manifest_virtual_camera.xml"],
+}

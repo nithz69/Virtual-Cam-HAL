@@ -1,0 +1,17 @@
+# Android init.rc fragment for VirtualCamera HAL
+# Installed by Magisk module to /system/etc/init/
+# init reads all .rc files from this directory at boot.
+
+on property:init.svc.hwservicemanager=running
+    start virtual_camera_hal
+
+service virtual_camera_hal /vendor/bin/hw/android.hardware.camera.provider@2.4-service-virtual
+    class hal
+    user cameraserver
+    group audio camera input drmrpc
+    ioprio rt 4
+    capabilities SYS_NICE
+    seclabel u:r:hal_camera_server:s0
+    task_profiles CameraServiceCapacity MaxPerformance
+    onrestart restart cameraserver
+    writepid /dev/cpuset/camera-daemon/tasks

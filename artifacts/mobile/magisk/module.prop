@@ -1,0 +1,7 @@
+id=virtual_camera_hal
+name=VirtualCamera HAL
+version=v1.0.0
+versionCode=1
+author=VirtualCamHAL
+description=Registers a virtual ICameraProvider@2.4 with hwservicemanager. Feeds all camera apps from an RTSP stream (OBS/FFmpeg). Controlled by the VirtualCam HAL companion app.
+minMagisk=26000
